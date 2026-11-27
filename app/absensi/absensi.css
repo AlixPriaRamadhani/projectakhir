@@ -1,0 +1,60 @@
+.abs{--ink:#2B2B2E;--maroon:#7F1D2D;--line:#D4D4D8;min-height:100vh;padding:32px 48px 56px;
+  font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#F2F2F3}
+.abs *{box-sizing:border-box}
+.abs .banner{max-width:1200px;margin:0 auto 24px;display:flex;justify-content:space-between;align-items:center;
+  background:var(--maroon);color:#fff;border-radius:14px;padding:22px 28px}
+.abs h1{margin:0;font-size:30px;font-weight:700}
+.abs .banner p{margin:4px 0 0;opacity:.85}
+.abs input[type=date]{font:inherit;color:var(--ink);background:#fff;border:0;border-radius:8px;padding:9px 12px}
+.abs .layout{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start}
+.abs .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.abs h2{margin:0 0 16px;font-size:18px}
+.abs .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.abs .stat{border-radius:10px;padding:14px 12px;display:flex;flex-direction:column;line-height:1.1}
+.abs .stat b{font-size:30px}
+.abs .stat span{font-size:13px;margin-top:4px}
+.abs .meter{height:10px;border-radius:99px;background:#E4E4E7;overflow:hidden;margin:20px 0 8px}
+.abs .meter div{height:100%;background:var(--maroon);border-radius:99px;transition:width .25s}
+.abs .note{margin:0 0 18px;font-size:14px;color:#5A5A60}
+.abs .go{width:100%;font:inherit;font-weight:600;color:#fff;background:var(--maroon);border:0;
+  border-radius:8px;padding:11px 16px;cursor:pointer}
+.abs .go:hover:not(:disabled){background:#681824}
+.abs .go:disabled{opacity:.4;cursor:default}
+.abs .table-wrap{padding:8px 22px 14px}
+.abs table{width:100%;border-collapse:collapse}
+.abs th{font-size:14px;font-weight:600;color:#5A5A60;padding:14px 8px;text-align:center;border-bottom:2px solid var(--line)}
+.abs td{padding:8px;text-align:center;border-bottom:1px solid #EDEDEF}
+.abs tbody tr:hover{background:#FAFAFA}
+.abs .nama{text-align:left;width:46%}
+.abs td.nama{font-weight:500}
+.abs .no{display:inline-block;width:28px;color:#8A8A91;font-size:13px}
+.abs td button{width:34px;height:34px;border-radius:8px;border:2px solid var(--line);background:#fff;
+  font:inherit;font-weight:700;cursor:pointer}
+.abs td button:hover{border-color:#8A8A91}
+.abs button:focus-visible,.abs input:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+/* Bagian kanan header */
+.banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Icon profil */
+.profil-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  color: #7F1D2D;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+
+.profil-icon:hover {
+  background: #f1dfe3;
+  transform: scale(1.08);
+}

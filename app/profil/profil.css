@@ -1,0 +1,233 @@
+
+.profil-container {
+  min-height: 100vh;
+  padding: 30px;
+  background: #f3f3f5;
+  color: #252525;
+}
+
+/* Header */
+.profil-header {
+  background: #821d30;
+  color: white;
+  padding: 28px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 auto 25px;
+  max-width: 1200px;
+}
+
+.profil-header h1 {
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.profil-header p {
+  margin-top: 6px;
+  color: #f2dce1;
+}
+
+.profil-status {
+  background: white;
+  color: #21834c;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Layout */
+.profil-content {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+/* Card */
+.profil-card {
+  background: white;
+  border: 1px solid #dedee3;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+/* Identitas */
+.profil-identitas {
+  text-align: center;
+}
+
+.profil-avatar {
+  width: 105px;
+  height: 105px;
+  background: #821d30;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 5px auto 18px;
+}
+
+.profil-identitas h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.profil-jurusan {
+  color: #777;
+  margin-top: 5px;
+}
+
+.profil-label {
+  display: inline-block;
+  background: #f6e7eb;
+  color: #821d30;
+  padding: 7px 20px;
+  border-radius: 20px;
+  font-size: 13px;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+.profil-divider {
+  height: 1px;
+  background: #e7e7e7;
+  margin: 23px 0;
+}
+
+.profil-info {
+  text-align: left;
+}
+
+.profil-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 17px;
+}
+
+.profil-info span,
+.profil-field label {
+  color: #858585;
+  font-size: 13px;
+}
+
+.profil-info strong {
+  font-size: 14px;
+}
+
+/* Detail */
+.profil-detail h2 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.profil-subtitle {
+  color: #888;
+  font-size: 13px;
+  margin-top: 6px;
+  margin-bottom: 25px;
+}
+
+.profil-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px 20px;
+}
+
+.profil-field p {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.profil-button {
+  background: #821d30;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 25px;
+  font-weight: 600;
+  margin-top: 25px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.profil-button:hover {
+  background: #641425;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profil-container {
+    padding: 15px;
+  }
+
+  .profil-content {
+    grid-template-columns: 1fr;
+  }
+
+  .profil-header {
+    padding: 20px;
+  }
+
+  .profil-header h1 {
+    font-size: 22px;
+  }
+
+  .profil-grid {
+    grid-template-columns: 1fr;
+  }
+
+/* Navigasi Profil */
+.profil-nav {
+  max-width: 1200px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: white;
+  padding: 15px 25px;
+  border-radius: 10px;
+  border: 1px solid #dedee3;
+}
+
+.profil-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #555;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.profil-nav a:hover {
+  color: #821d30;
+}
+
+.profil-nav .nav-home {
+  color: #821d30;
+}
+
+@media (max-width: 600px) {
+  .profil-nav {
+    gap: 15px;
+    padding: 14px;
+    flex-wrap: wrap;
+  }
+
+  .profil-nav a {
+    font-size: 12px;
+  }
+}
+
+}

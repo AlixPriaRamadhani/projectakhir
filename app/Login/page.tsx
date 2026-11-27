@@ -2,128 +2,236 @@
 "use client";
 
 import { useState } from "react";
-
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import {
+  Eye,
+  EyeOff,
+  Mail,
+  Lock,
+  GraduationCap,
+  ArrowRight,
+  Home,
+  ClipboardList,
+  UserRound,
+} from "lucide-react";
 
 export default function LoginPage() {
+  const router = useRouter();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [destination, setDestination] = useState("/");
+  const [error, setError] = useState("");
+
+  const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (!email || !password) {
+      setError("Email dan password wajib diisi!");
+      return;
+    }
+
+    setError("");
+
+    // Navigasi ke halaman yang dipilih
+    router.push(destination);
+  };
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#F4F6FB] px-4 py-10">
+
       <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl md:grid-cols-2">
 
-        {/* Bagian Kiri */}
-        <div className="hidden flex-col justify-between bg-blue-600 p-12 text-white md:flex">
-          <div>
-            <h1 className="text-3xl font-bold">SchoolApp</h1>
-            <p className="mt-2 text-sm text-blue-100">
-              Sistem Informasi Sekolah
-            </p>
+        {/* BAGIAN KIRI */}
+        <section className="relative hidden flex-col justify-between overflow-hidden bg-blue-700 p-12 text-white md:flex">
+
+          <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-blue-500 opacity-40" />
+
+          <div className="absolute -bottom-24 -left-20 h-80 w-80 rounded-full bg-blue-600 opacity-60" />
+
+          <div className="relative z-10">
+            <div className="flex items-center gap-3">
+              <div className="rounded-xl bg-white/20 p-3">
+                <GraduationCap size={30} />
+              </div>
+
+              <div>
+                <h1 className="text-2xl font-bold">SchoolApp</h1>
+                <p className="text-sm text-blue-200">
+                  Sistem Informasi Sekolah
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div>
+          <div className="relative z-10">
             <h2 className="text-4xl font-bold leading-tight">
               Selamat Datang Kembali!
             </h2>
+
             <p className="mt-5 leading-relaxed text-blue-100">
-              Kelola aktivitas sekolah dengan lebih mudah,
-              cepat, dan terorganisir melalui satu platform.
+              Kelola aktivitas sekolah dengan mudah melalui
+              satu platform. Akses informasi, absensi, dan
+              profil sekolah dalam satu tempat.
             </p>
           </div>
 
-          <p className="text-sm text-blue-200">
+          <div className="relative z-10 text-sm text-blue-200">
             © 2026 SchoolApp. All rights reserved.
-          </p>
-        </div>
+          </div>
+        </section>
 
-        {/* Bagian Kanan */}
-        <div className="flex flex-col justify-center px-7 py-12 sm:px-12">
+        {/* BAGIAN KANAN */}
+        <section className="flex flex-col justify-center px-7 py-12 sm:px-12">
+
+          {/* HEADER */}
           <div className="mb-8">
+            <div className="mb-5 inline-flex rounded-xl bg-blue-50 p-3 text-blue-600 md:hidden">
+              <GraduationCap size={30} />
+            </div>
+
             <h2 className="text-3xl font-bold text-gray-800">
               Login
             </h2>
+
             <p className="mt-2 text-sm text-gray-500">
-              Silakan masuk ke akun Anda untuk melanjutkan.
+              Silakan masuk untuk mengakses sistem sekolah.
             </p>
           </div>
 
-          <form className="space-y-5">
-            {/* Email */}
+          {/* FORM LOGIN */}
+          <form onSubmit={handleLogin} className="space-y-5">
+
+            {/* EMAIL */}
             <div>
               <label className="mb-2 block text-sm font-semibold text-gray-700">
                 Email
               </label>
 
-              <div className="flex items-center rounded-xl border border-gray-200 px-4 focus-within:border-blue-500">
+              <div className="flex items-center rounded-xl border border-gray-200 px-4 transition focus-within:border-blue-500">
+                <Mail size={19} className="text-gray-400" />
+
                 <input
                   type="email"
-                  placeholder="Masukkan email Anda"
+                  placeholder="Masukkan email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full bg-transparent px-3 py-3.5 text-sm text-gray-800 outline-none"
                   required
-                  className="w-full bg-transparent px-3 py-3.5 text-sm outline-none"
                 />
               </div>
             </div>
 
-            {/* Password */}
+            {/* PASSWORD */}
             <div>
               <label className="mb-2 block text-sm font-semibold text-gray-700">
                 Password
               </label>
 
-              <div className="flex items-center rounded-xl border border-gray-200 px-4 focus-within:border-blue-500">
+              <div className="flex items-center rounded-xl border border-gray-200 px-4 transition focus-within:border-blue-500">
+                <Lock size={19} className="text-gray-400" />
 
                 <input
                   type={showPassword ? "text" : "password"}
                   placeholder="Masukkan password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full bg-transparent px-3 py-3.5 text-sm text-gray-800 outline-none"
                   required
-                  className="w-full bg-transparent px-3 py-3.5 text-sm outline-none"
                 />
 
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-gray-400 hover:text-gray-700"
-                  aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
-                  aria-pressed={showPassword}
+                  className="text-gray-400 hover:text-blue-600"
+                  aria-label="Tampilkan password"
                 >
                   {showPassword ? (
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.2A10.7 10.7 0 0112 5c5 0 8.3 4.5 9 7-.3 1.1-1 2.3-2 3.3M6.2 6.2C3.9 7.7 2.4 10 2 12c.7 2.5 4 7 10 7 1.1 0 2.1-.2 3-.5" />
-                    </svg>
+                    <EyeOff size={19} />
                   ) : (
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
+                    <Eye size={19} />
                   )}
                 </button>
               </div>
             </div>
 
-            {/* Remember Me */}
-            <div className="flex items-center justify-between text-sm">
-              <label className="flex items-center gap-2 text-gray-600">
-                <input type="checkbox" className="accent-blue-600" />
-                Ingat saya
+            {/* PILIH HALAMAN */}
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-gray-700">
+                Masuk ke halaman
               </label>
 
-              <a href="#" className="font-medium text-blue-600 hover:underline">
-                Lupa password?
-              </a>
+              <select
+                value={destination}
+                onChange={(e) => setDestination(e.target.value)}
+                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-gray-700 outline-none transition focus:border-blue-500"
+              >
+                <option value="/">Home</option>
+                <option value="/absensi">Absensi</option>
+                <option value="/profil">Profil</option>
+              </select>
             </div>
 
-            {/* Tombol Login */}
+            {/* ERROR */}
+            {error && (
+              <p className="text-sm text-red-500">
+                {error}
+              </p>
+            )}
+
+            {/* TOMBOL LOGIN */}
             <button
               type="submit"
-              className="w-full rounded-xl bg-blue-600 py-3.5 font-semibold text-white transition hover:bg-blue-700"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3.5 font-semibold text-white transition hover:bg-blue-700"
             >
               Masuk
+              <ArrowRight size={19} />
             </button>
           </form>
 
+          {/* NAVIGASI HALAMAN */}
+          <div className="mt-8 border-t border-gray-100 pt-6">
+
+            <p className="mb-4 text-center text-xs font-semibold uppercase tracking-wider text-gray-400">
+              Akses halaman lainnya
+            </p>
+
+            <div className="grid grid-cols-3 gap-3">
+
+              <Link
+                href="/"
+                className="flex flex-col items-center gap-2 rounded-xl bg-gray-50 p-3 text-gray-600 transition hover:bg-blue-50 hover:text-blue-600"
+              >
+                <Home size={20} />
+                <span className="text-xs font-medium">Home</span>
+              </Link>
+
+              <Link
+                href="/absensi"
+                className="flex flex-col items-center gap-2 rounded-xl bg-gray-50 p-3 text-gray-600 transition hover:bg-blue-50 hover:text-blue-600"
+              >
+                <ClipboardList size={20} />
+                <span className="text-xs font-medium">Absensi</span>
+              </Link>
+
+              <Link
+                href="/profil"
+                className="flex flex-col items-center gap-2 rounded-xl bg-gray-50 p-3 text-gray-600 transition hover:bg-blue-50 hover:text-blue-600"
+              >
+                <UserRound size={20} />
+                <span className="text-xs font-medium">Profil</span>
+              </Link>
+
+            </div>
+          </div>
+
           <p className="mt-8 text-center text-xs text-gray-400">
-            © 2026 SchoolApp. All rights reserved.
+            © 2026 SchoolApp
           </p>
-        </div>
+
+        </section>
       </div>
     </main>
   );
